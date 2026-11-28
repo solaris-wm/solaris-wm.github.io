@@ -1221,7 +1221,7 @@ ${math}
             return [citationKey, frontMatter.bibliography.get(citationKey)];
           })
         );
-        citationListTag.citations = bibliographyEntries;
+        if (citationListTag) citationListTag.citations = bibliographyEntries;
 
         const citeTags = document.querySelectorAll("d-cite");
         for (const citeTag of citeTags) {
@@ -1260,7 +1260,9 @@ ${math}
           return;
         }
 
-        if (citationListTag.hasAttribute("distill-prerendered")) {
+        if (!citationListTag) {
+          // this page has no <d-citation-list>
+        } else if (citationListTag.hasAttribute("distill-prerendered")) {
           console.debug("Citation list was prerendered; not updating it.");
         } else {
           const entries = new Map(
